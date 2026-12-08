@@ -1,0 +1,9 @@
+{
+  "name": "swiftparcel-exam",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": { "dev": "vite --host 0.0.0.0", "build": "vite build", "preview": "vite preview --host 0.0.0.0" },
+  "dependencies": { "vite": "8.4.1", "react": "19.3.1", "react-dom": "19.3.1", "react-router-dom": "7.18.7", "lucide-react": "0.468.0" },
+  "devDependencies": {}
+}

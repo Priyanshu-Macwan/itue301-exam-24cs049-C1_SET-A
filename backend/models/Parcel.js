@@ -1,0 +1,16 @@
+import mongoose from 'mongoose'
+
+const parcelSchema = new mongoose.Schema({
+  trackingId: { type: String, required: true, unique: true, trim: true },
+  customerId: { type: mongoose.Schema.Types.ObjectId, ref: 'Customer', required: true },
+  originHubId: { type: mongoose.Schema.Types.ObjectId, ref: 'Hub', required: true },
+  destinationCity: { type: String, required: true, trim: true, minlength: 2, maxlength: 80 },
+  weightKg: { type: Number, required: true, min: 0.1, max: 30 },
+  serviceType: { type: String, enum: ['standard', 'express'], default: 'standard' },
+  charge: { type: Number, required: true, min: 0 },
+  status: { type: String, enum: ['booked', 'in-transit', 'out-for-delivery', 'delivered', 'cancelled'], default: 'booked' },
+}, { timestamps: true, collection: 'Parcel' })
+
+parcelSchema.index({ customerId: 1, createdAt: -1 })
+
+export default mongoose.model('Parcel', parcelSchema, 'Parcel')

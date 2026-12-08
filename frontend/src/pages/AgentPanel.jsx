@@ -1,0 +1,2 @@
+import { Activity } from 'lucide-react'
+export default function AgentPanel() { return <main className="page-shell"><div className="page-heading"><div><span className="eyebrow">SWIFTPARCEL OPERATIONS</span><h1>Agent panel</h1><p>Your daily overview and parcel status updates.</p></div></div><section className="form-card agent-placeholder"><Activity size={22} /><h2>Status updates</h2><p>Parcel status tools will be available here.</p></section></main> }
